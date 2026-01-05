@@ -1,0 +1,16 @@
+{
+  "name": "mini-rplace",
+  "version": "0.0.0-dev",
+  "description": "Mini r/place clone",
+  "main": "app.js",
+  "repository": "https://github.com/NathanGillispie/mini-rplace",
+  "author": "Nathan Gillispie",
+  "license": "UNLICENSED",
+  "private": false,
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
