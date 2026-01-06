@@ -1,6 +1,6 @@
-const PALETTE = require("../colors.js");
+import { PALETTE } from "../constants.js"
 
-function validatePlaceMiddleware(req, res, next) {
+export function validatePlaceMiddleware(req, res, next) {
   const { index, color } = req.body;
   const errors = [];
 
@@ -19,5 +19,3 @@ function validatePlaceMiddleware(req, res, next) {
 
   next();
 }
-
-exports.validatePlaceMiddleware = validatePlaceMiddleware;

@@ -1,18 +1,15 @@
-const PALETTE = require("../colors.js");
+import { PALETTE } from "../constants.js"
 const w = PALETTE.white;
 
 const board = {
   pixels: [w, w, w, w]
 };
 
-function getBoard() {
+export function getBoard() {
   return [...board.pixels];
 }
 
-function setPixel(index, color) {
+export function setPixel(index, color) {
   board.pixels[index] = color;
   console.log("New board:", board.pixels);
 }
-
-exports.getBoard = getBoard;
-exports.setPixel = setPixel;

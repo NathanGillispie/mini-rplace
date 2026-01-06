@@ -1,21 +1,21 @@
-const express = require("express");
-const cookieParser = require("cookie-parser");
+import express from "express"
+import cookieParser from "cookie-parser"
+
 const app = express();
+export default app;
 
 app.use(express.json());
 app.use(cookieParser());
 
 // Middleware goes here
-const { sessionMiddleware } = require("./middleware/session.js");
+import { sessionMiddleware } from "./middleware/session.js"
 app.use(sessionMiddleware);
 
 // IMPORTANT: routes go after middleware
-const boardRouter = require("./routes/board.js");
-const placeRouter = require("./routes/place.js");
+import boardRouter from "./routes/board.js"
+import placeRouter from "./routes/place.js"
 app.use("/api/board", boardRouter);
 app.use("/api/place", placeRouter);
 
 // Serving HTML from public
 app.use(express.static("public"));
-
-module.exports = app;

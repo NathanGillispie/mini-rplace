@@ -1,10 +1,10 @@
-const { validatePlaceMiddleware } = require("../middleware/place.js");
-const { setPixel } = require("../state/board.js");
-const PALETTE = require("../colors.js");
-const express = require("express");
-const placeRouter = express.Router();
+import { validatePlaceMiddleware } from "../middleware/place.js"
+import { setPixel } from "../state/board.js"
+import { PALETTE, COOLDOWN_MS } from "../constants.js";
+import express from "express"
 
-const COOLDOWN_MS = 10*1000;
+const placeRouter = express.Router();
+export default placeRouter;
 
 placeRouter.post("/", validatePlaceMiddleware, (req, res)=>{
   const now = Date.now();
@@ -21,5 +21,3 @@ placeRouter.post("/", validatePlaceMiddleware, (req, res)=>{
   setPixel(index, color);
   res.status(201).json({ message: "Pixel set successfully." });
 });
-
-module.exports = placeRouter;

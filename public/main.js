@@ -34,7 +34,13 @@ function getRandomColor() {
 // Initial load of pixels
 let { palette, pixels, cooldownMs } = await getBoard();
 
-const ws = new WebSocket(`wss://${location.host}`);
+let ws;
+try {
+  ws = new WebSocket(`wss://${location.host}`);
+} catch (e) {
+  console.error(e);
+  ws = new WebSocket(`ws://${location.host}`);
+}
 
 // TESTING SETTING PIXELS
 document.addEventListener("click", (e) => {

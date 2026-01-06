@@ -1,19 +1,20 @@
-const { WebSocketServer } = require("ws");
-const sessions = require("./state/sessions.js");
-const { parse } = require("cookie");
-const { getBoard } = require("./state/board.js");
+import { WebSocketServer } from "ws"
+import sessions from "./state/sessions.js"
+import { parse } from "cookie"
+import { getBoard } from "./state/board.js"
 
 let wss;
 
-function setupWebSocket(server) {
+export function setupWebSocket(server) {
   wss = new WebSocketServer({ server });
+  console.log(wss);
 
   wss.on("connection", (socket, request) => {
     const cookies = parse(request.headers.cookie || "");
     const sid = cookies.sid;
 
     if (!sid || !sessions.has(sid)) {
-      socket.close();
+      socket.close(1008, "Invalid session.");
       return;
     }
 
@@ -35,4 +36,15 @@ function setupWebSocket(server) {
   });
 }
 
-exports.setupWebSocket = setupWebSocket;
+export function broadcast(message) {
+  if (!wss) return;
+
+  const payload = JSON.stringify(message);
+
+  for (const client of wss.clients) {
+    if (client.readyState === client.OPEN) {
+      client.send(payload);
+    }
+  }
+}
+

@@ -1,7 +1,7 @@
-const crypto = require("crypto");
-const sessions = require("../state/sessions.js");
+import crypto from "crypto"
+import sessions from "../state/sessions.js"
 
-function sessionMiddleware(req, res, next) {
+export function sessionMiddleware(req, res, next) {
   let sid = req.cookies.sid;
 
   if (!sid || !sessions.has(sid)) {
@@ -25,5 +25,3 @@ function sessionMiddleware(req, res, next) {
 
   next();
 }
-
-exports.sessionMiddleware = sessionMiddleware;
