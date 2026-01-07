@@ -88,13 +88,7 @@ setPaletteElements(palette);
 setPixelColors(pixels);
 addPixelListeners();
 
-let ws;
-try {
-  ws = new WebSocket(`ws://${location.host}`);
-} catch (e) {
-  console.error(e);
-  ws = new WebSocket(`wss://${location.host}`);
-}
+let ws = new WebSocket(`wss://${location.host}`);
 
 ws.onmessage = (event) => {
   const message = JSON.parse(event.data);
