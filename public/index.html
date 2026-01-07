@@ -1,40 +1,42 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Hello from Render!</title>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
-    <script>
-      setTimeout(() => {
-        confetti({
-          particleCount: 150,
-          spread: 100,
-          origin: { y: .4 },
-          disableForReducedMotion: true
-        });
-      }, 500);
-    </script>
+    <title>r/placellum</title>
+    <meta name="viewport" content="width=device-width" />
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <div class="top-text">
-      HELLO FROM MINI r/place!!!
+    <header class="top-text">
+      <button id="toggle-info"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg></button>
+      <h1>r/placellum</h1>
+      <p style="margin: 10px">brought to you by <a href="https://nathangillispie.work/">Nathan G</a></p>
+    </header>
+    <!-- <hr> -->
+    <div class="app-layout">
+      <aside class="info-panel" id="info-panel">
+        <p>r/place was a reddit experiment where over a million users edited a canvas with a million pixels. Too much is happening on the internet today. During the first edition of r/place, the collective time users spent editing pixels spanned over 100 human lifetimes. This may seem like just a miniature version of r/place, but it's more comprehendable, and more relaxing.</p>
+      </aside>
+
+      <section class="pixel-column">
+        <main class="canvas-area">
+          <div class="pixel-grid">
+            <div class="pixel" style="--i:0;"></div>
+            <div class="pixel" style="--i:1;"></div>
+            <div class="pixel" style="--i:2;"></div>
+            <div class="pixel" style="--i:3;"></div>
+          </div>
+        </main>
+
+        <div class="palette-bar">
+          <div class="palette"></div>
+        </div>
+      </section>
     </div>
-    <div class="grid-container">
-      <div class="grid-item" style="--i:0;"></div>
-      <div class="grid-item" style="--i:1;"></div>
-      <div class="grid-item" style="--i:2;"></div>
-      <div class="grid-item" style="--i:3;"></div>
-    </div>
-    <div class="footer">
-      <div class="palette" style="--i:0;"></div>
-      <div class="palette" style="--i:1;"></div>
-      <div class="palette" style="--i:2;"></div>
-      <div class="palette" style="--i:3;"></div>
-      <div class="palette" style="--i:4;"></div>
-      <div class="palette" style="--i:5;"></div>
-      <div class="palette" style="--i:6;"></div>
-      <div class="palette" style="--i:7;"></div>
-    </div>
+
     <script type="module" src="main.js"></script>
   </body>
 </html>
