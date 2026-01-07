@@ -7,7 +7,6 @@ let wss;
 
 export function setupWebSocket(server) {
   wss = new WebSocketServer({ server });
-  console.log(wss);
 
   wss.on("connection", (socket, request) => {
     const cookies = parse(request.headers.cookie || "");
@@ -40,6 +39,7 @@ export function broadcast(message) {
   if (!wss) return;
 
   const payload = JSON.stringify(message);
+  console.log("Broadcasting over websockets:", payload);
 
   for (const client of wss.clients) {
     if (client.readyState === client.OPEN) {
