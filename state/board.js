@@ -11,5 +11,5 @@ export function getBoard() {
 
 export function setPixel(index, color) {
   board.pixels[index] = color;
-  console.log("New board:", board.pixels);
+  console.log(board.pixels);
 }

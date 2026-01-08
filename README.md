@@ -8,8 +8,9 @@ This is a miniature version of r/place. For the uninitiated, r/place was an expe
 TODO:
  - [x] Fix aspect ratio issue for landscape mode
  - [x] Animations
- - [ ] Add websocket heartbeat
- - [ ] Put the cooldown timer somewhere
- - [ ] SQLite for saving state
+ - [x] Add websocket heartbeat
+ - [ ] ~~Put the cooldown timer somewhere~~
+ - [ ] ~~SQLite for saving state~~
  - [ ] Finally buy Render
+ - [ ] Blog post!
 
