@@ -1,6 +1,5 @@
-console.log("Hello world!");
-
 let selectedColor;
+let coolingDown = false;
 
 /**
  * Returns promise fulfilled by object with keys: ["palette", "pixels", "cooldownMs"]
@@ -30,10 +29,11 @@ function pushPixel(index, color) {
 
 function setPaletteElements(palette) {
   const container = document.querySelector(".palette");
+  let i = 0;
   Object.entries(palette).forEach(([key, value]) => {
     const swatch = document.createElement("div");
     swatch.className = "color-swatch";
-    swatch.style.cssText = `--i:${key};`;
+    swatch.style.cssText = `--i:${i++};`;
     swatch.style.backgroundColor = value;
     swatch.addEventListener("click", () => {
       selectedColor = value;
@@ -42,9 +42,8 @@ function setPaletteElements(palette) {
         el.classList.remove("selected");
       });
       swatch.classList.add("selected");
-      console.log("selected color:", value);
     });
-    container.appendChild(swatch); 
+    container.appendChild(swatch);
   });
 }
 
@@ -59,6 +58,16 @@ function setPixelColors(pixels) {
 }
 
 /**
+ *  Called every time pixel pushes successfully
+ */
+function restartCooldown() {
+  coolingDown = true;
+  setTimeout(()=>{
+    coolingDown = false;
+  }, cooldownMs);
+}
+
+/**
  *  Called only at the start.
  */
 function addPixelListeners() {
@@ -67,7 +76,14 @@ function addPixelListeners() {
     p[i].addEventListener("click", () => {
       if (selectedColor == null) return;
       if (selectedColor === pixels[i]) return;
-      pushPixel(i, selectedColor);
+      if (coolingDown) return;
+      pushPixel(i, selectedColor).then(restartCooldown);
+    });
+    p[i].addEventListener("touchstart", ()=>{
+      p[i].classList.add("pixel-active");
+    });
+    p[i].addEventListener("touchend", ()=>{
+      p[i].classList.remove("pixel-active");
     });
   }
 }
