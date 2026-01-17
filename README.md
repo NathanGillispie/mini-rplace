@@ -5,12 +5,8 @@ This is a miniature version of r/place. For the uninitiated, r/place was an expe
  * Build Command: `npm ci`
  * Start Command: `node index.js`
 
+Read my [blog post](https://nathangillispie.work/posts/placellum/) on this!
+
 TODO:
- - [x] Fix aspect ratio issue for landscape mode
- - [x] Animations
- - [x] Add websocket heartbeat
  - [ ] ~~Put the cooldown timer somewhere~~
  - [ ] ~~SQLite for saving state~~
- - [ ] Finally buy Render
- - [ ] Blog post!
-
